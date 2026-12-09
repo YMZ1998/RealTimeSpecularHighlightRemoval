@@ -4,6 +4,7 @@ SpecularHighlightRemoval::SpecularHighlightRemoval()
 {
 
 	thPercent = 0.5;
+	strength = 1.0;
 	alpha = 3;
 	beta = 0.51;
 	gamma = 0.025;
@@ -233,9 +234,9 @@ cv::Mat SpecularHighlightRemoval::run(cv::Mat image)
 	specularImage.setTo(0);
 	for(int pixel = 0; pixel < image.rows * image.cols; pixel++) {
 		if(maskImage.ptr<unsigned char>()[pixel] == 1) {
-			int value = round((int)maximumImage.ptr<unsigned char>()[pixel] - (float)ratioImage.ptr<float>()[pixel] * (int)rangeImage.ptr<unsigned char>()[pixel]);
+			int value = round(((int)maximumImage.ptr<unsigned char>()[pixel] - (float)ratioImage.ptr<float>()[pixel] * (int)rangeImage.ptr<unsigned char>()[pixel]) * strength);
 			for(int ch = 0; ch < 3; ch++) {
-				specularImage.ptr<unsigned char>()[pixel * 3 + ch] = std::max(value, 0);
+				specularImage.ptr<unsigned char>()[pixel * 3 + ch] = std::min(std::max(value, 0), 255);
 				diffuseImage.ptr<unsigned char>()[pixel * 3 + ch] = std::min(std::max(image.ptr<unsigned char>()[pixel * 3 + ch] - specularImage.ptr<unsigned char>()[pixel * 3 + ch], 0), 255);
 			}
 		}

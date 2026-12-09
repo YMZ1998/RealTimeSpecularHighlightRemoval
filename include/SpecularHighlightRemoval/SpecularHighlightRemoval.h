@@ -19,6 +19,7 @@ public:
 	
 	void initialize(int imageRows, int imageCols);
 	cv::Mat run(cv::Mat image);
+	cv::Mat getSpecularImage() { return specularImage; }
 	
 	int getNumberOfIterations() { return alpha; }
 	float getThreshold() { return beta; }
@@ -28,6 +29,8 @@ public:
 	void setNumberOfIterations(int alpha) { this->alpha = alpha; }
 	void setThreshold(float beta) { this->beta = beta; }
 	void setStepValue(float gamma) { this->gamma = gamma; }
+	void setPercentile(float thPercent) { this->thPercent = thPercent; }
+	void setStrength(float strength) { this->strength = strength; }
 	void enableSort() { this->useSort = true; }
 	void disableSort() { this->useSort = false; }
 	
@@ -49,6 +52,7 @@ private:
 	double minimumValue, maximumValue, maximumMinimumValue;
 	cv::Point minimumLocation, maximumLocation, maximumMinimumLocation;
 	float thPercent;
+	float strength;
 	int alpha;
 	float beta;
 	float gamma;
